@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漫遊花蓮富里｜金色山谷與心靈的夏日洗禮</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #e5a93b;
+            --soft-gold: #f4d068;
+            --bg-cream: #faf7f2;
+            --text-dark: #2c3531;
+            --text-muted: #5c6762;
+            --leaf-green: #4a7c59;
+            --accent-warm: #d96b43;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Noto Serif TC', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            letter-spacing: 0.03em;
+        }
+
+        /* Header & Hero Area */
+        header {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 480px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            filter: brightness(0.85);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.5));
+        }
+
+        .hero-title-box {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 20px;
+        }
+
+        .hero-title-box .tag {
+            display: inline-block;
+            background-color: var(--primary-gold);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .hero-title-box h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            margin-bottom: 10px;
+        }
+
+        .hero-title-box p {
+            font-size: 1.1rem;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+            opacity: 0.95;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        /* Article Sections */
+        .article-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .section-tag {
+            color: var(--leaf-green);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .article-card h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .article-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .article-card p {
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .article-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Image Styling (16:9 strictly maintained) */
+        .img-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .img-wrapper img:hover {
+            transform: scale(1.03);
+        }
+
+        .img-caption {
+            font-size: 0.85rem;
+            color: #888;
+            text-align: center;
+            margin-top: -16px;
+            margin-bottom: 24px;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background-color: #fff9ed;
+            border-left: 4px solid var(--primary-gold);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+            font-style: italic;
+        }
+
+        .quote-box p {
+            color: #6a532b;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #9e804f;
+            margin-top: 8px;
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #232a27;
+            color: #a0ac9e;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .hero-title-box h1 {
+                font-size: 2rem;
+            }
+            .article-card {
+                padding: 24px 18px;
+            }
+            .article-card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Banner -->
+    <header>
+        <svg class="hero-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4a90e2" />
+                    <stop offset="60%" stop-color="#87ceeb" />
+                    <stop offset="100%" stop-color="#e0f7fa" />
+                </linearGradient>
+                <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2d5a27" />
+                    <stop offset="100%" stop-color="#1b3b18" />
+                </linearGradient>
+                <linearGradient id="flowerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f5a623" />
+                    <stop offset="100%" stop-color="#f8e71c" />
+                </linearGradient>
+            </defs>
+            <rect width="1600" height="900" fill="url(#skyGrad)"/>
+            <!-- Mountains -->
+            <path d="M0,600 Q400,350 800,500 T1600,400 L1600,900 L0,900 Z" fill="url(#mountainGrad)" opacity="0.7"/>
+            <path d="M0,680 Q350,480 750,600 T1600,550 L1600,900 L0,900 Z" fill="url(#mountainGrad)"/>
+            <!-- Flower Field Overlay -->
+            <path d="M0,750 Q400,680 900,740 T1600,700 L1600,900 L0,900 Z" fill="url(#flowerGrad)" opacity="0.9"/>
+            <!-- Decorative Flower Dots -->
+            <circle cx="200" cy="780" r="12" fill="#ff6b4a"/>
+            <circle cx="450" cy="820" r="15" fill="#ffa000"/>
+            <circle cx="700" cy="770" r="10" fill="#ff6b4a"/>
+            <circle cx="1100" cy="800" r="14" fill="#ffa000"/>
+            <circle cx="1350" cy="760" r="11" fill="#ff6b4a"/>
+        </svg>
+        <div class="hero-overlay"></div>
+        <div class="hero-title-box">
+            <span class="tag">夏季花蓮旅札</span>
+            <h1>漫遊花蓮富里</h1>
+            <p>金色山谷與心靈的夏日洗禮</p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- Chapter 1 -->
+        <article class="article-card">
+            <span class="section-tag">Chapter 01</span>
+            <h2>駛向縱谷的列車</h2>
+            <p>都市的夏夜總是喧囂而燥熱，霓虹燈映照著永遠讀不完的講義與試卷，將青春壓縮成一張張只有分數與名次的冷硬圖表。這個暑假，我隨家人搭上駛往花蓮富里的列車。</p>
+            <p>車廂穿過一個又一個幽暗的隧道，當窗外視線驟然開朗，迎面而來的不是熟悉的喧鬧高樓，而是縱谷間漫天鋪展的金黃與蔚藍。</p>
+
+            <div class="img-wrapper">
+                <svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                    <rect width="1600" height="900" fill="#e8f4f8"/>
+                    <rect x="0" y="550" width="1600" height="350" fill="#7bc043"/>
+                    <!-- Train Window Frame -->
+                    <rect x="100" y="80" width="1400" height="740" rx="40" fill="none" stroke="#333" stroke-width="30"/>
+                    <line x1="800" y1="80" x2="800" y2="820" stroke="#333" stroke-width="20"/>
+                    <!-- Distant view -->
+                    <polygon points="0,550 400,300 800,550" fill="#4b86b4" opacity="0.5"/>
+                    <polygon points="600,550 1100,250 1600,550" fill="#2a6592" opacity="0.6"/>
+                    <circle cx="1300" cy="200" r="80" fill="#fff6d5"/>
+                </svg>
+            </div>
+            <p class="img-caption">從火車車窗望出去，縱谷的藍天與綠意迎面而來。</p>
+        </article>
+
+        <!-- Chapter 2 -->
+        <article class="article-card">
+            <span class="section-tag">Chapter 02</span>
+            <h2>六十石山的金針花海</h2>
+            <p>那是六十石山的金針花海。漫山遍野的橙黃在微風中翻湧，如同一張鋪搭在翠綠山巒間的高貴絨毯。我們踩著蜿蜒的山路前行，滿眼皆是歲月靜好的詩意。</p>
+            <p>然而，在一處花田邊，我遇見了一位正躬身採摘金針花的老農。日光曬黑了他的脊背，汗水沿着他深邃如溝壑的皺紋滑落。我好奇地問：「阿伯，這花開得這麼美，全部採掉不是很可惜嗎？」</p>
+
+            <div class="img-wrapper">
+                <svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6ba4ff"/>
+                        <stop offset="100%" stop-color="#d4e6ff"/>
+                    </linearGradient>
+                    <rect width="1600" height="900" fill="url(#sky2)"/>
+                    <path d="M0,450 Q400,250 900,400 T1600,350 L1600,900 L0,900 Z" fill="#3b7a57"/>
+                    <!-- Golden Needle Flower Field -->
+                    <path d="M0,600 Q500,480 1000,580 T1600,520 L1600,900 L0,900 Z" fill="#ffa726"/>
+                    <path d="M0,720 Q400,650 900,700 T1600,660 L1600,900 L0,900 Z" fill="#ff8f00"/>
+                </svg>
+            </div>
+            <p class="img-caption">漫山遍野的金針花海，在夏日陽光下閃耀著橙黃光芒。</p>
+
+            <div class="quote-box">
+                <p>「姑娘，金針花又叫『一日美人』，開了花就酸了、不能吃了。它的價值，就在於還沒開花前被摘下來，或是開了花讓人賞心悅目。不管哪一種，都是它最好的安排。」</p>
+                <span class="quote-author">—— 六十石山老農</span>
+            </div>
+        </article>
+
+        <!-- Chapter 3 -->
+        <article class="article-card">
+            <span class="section-tag">Chapter 03</span>
+            <h2>生命的轉念與領悟</h2>
+            <p>老農的話如同一陣清風，在我心中掀起了驚濤駭浪。我不禁聯想到自己：長久以來，我總是執著於「完美的結果」，就像迫切希望金針花永遠綻放在最燦爛的時刻；每一次考試的失誤、每一頁未完的功課，都讓我陷入焦慮與自我懷疑中。</p>
+            <p>我害怕尚未「盛開」就被現實採摘，卻忘了成長的本質並不在於是否永遠高懸於枝頭，而是在於是否在屬於自己的時節裡，坦然且專注地展現生命應有的姿態。</p>
+
+            <div class="img-wrapper">
+                <svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                    <rect width="1600" height="900" fill="#fdfbf7"/>
+                    <!-- Single Flower Focus -->
+                    <circle cx="800" cy="450" r="300" fill="#fff3e0" opacity="0.6"/>
+                    <!-- Stem -->
+                    <path d="M800,450 Q780,650 820,900" stroke="#558b2f" stroke-width="16" fill="none" stroke-linecap="round"/>
+                    <!-- Petals -->
+                    <path d="M800,450 C750,300 650,250 600,320 C600,400 720,440 800,450 Z" fill="#ffb74d"/>
+                    <path d="M800,450 C850,300 950,250 1000,320 C1000,400 880,440 800,450 Z" fill="#ffa726"/>
+                    <path d="M800,450 C700,400 600,500 680,580 C750,580 780,500 800,450 Z" fill="#ff9800"/>
+                    <path d="M800,450 C900,400 1000,500 920,580 C850,580 820,500 800,450 Z" fill="#fb8c00"/>
+                    <circle cx="800" cy="450" r="25" fill="#e65100"/>
+                </svg>
+            </div>
+            <p class="img-caption">盛開的「一日美人」，展現出屬於自己時節的生命姿態。</p>
+        </article>
+
+        <!-- Chapter 4 -->
+        <article class="article-card">
+            <span class="section-tag">Chapter 04</span>
+            <h2>星空與稻浪下的無悔盛開</h2>
+            <p>走下六十石山，富里的稻浪在夕陽下泛著沉靜的金光。那一晚，沒有冷氣房的嘈雜，只有蛙鳴與遠處火車過山洞的低鳴。</p>
+            <p>這個暑假，富里帶給我的不僅是視覺上的絕美震撼，更是一場生命的洗禮。那片綻放於山嶺間的金黃，與老農豁達的笑容，已深深烙印在我的記憶深處。我明白，未來的國三生活或許依然充滿挑戰與風雨，但我已學會帶著這份從容，在屬於自己的生命節奏裡，無悔盛開。</p>
+
+            <div class="img-wrapper">
+                <svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0f2027"/>
+                        <stop offset="50%" stop-color="#203a43"/>
+                        <stop offset="100%" stop-color="#2c5364"/>
+                    </linearGradient>
+                    <rect width="1600" height="900" fill="url(#nightSky)"/>
+                    <!-- Stars -->
+                    <circle cx="200" cy="150" r="3" fill="#fff" opacity="0.9"/>
+                    <circle cx="450" cy="80" r="2" fill="#fff" opacity="0.7"/>
+                    <circle cx="700" cy="220" r="4" fill="#fff" opacity="0.8"/>
+                    <circle cx="1100" cy="120" r="3" fill="#fff" opacity="0.9"/>
+                    <circle cx="1400" cy="200" r="2" fill="#fff" opacity="0.6"/>
+                    <circle cx="950" cy="60" r="3.5" fill="#fff" opacity="0.85"/>
+                    <!-- Rice field in dusk -->
+                    <path d="M0,650 Q400,580 800,630 T1600,600 L1600,900 L0,900 Z" fill="#d4a373" opacity="0.7"/>
+                    <path d="M0,730 Q500,680 1000,720 T1600,700 L1600,900 L0,900 Z" fill="#cca43b" opacity="0.9"/>
+                </svg>
+            </div>
+            <p class="img-caption">夜晚靜謐的富里稻浪與星空，帶來心靈的沉澱與力量。</p>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 暑假最難忘回憶——花蓮富里旅遊網誌</p>
+        <p>記錄每一段在生命節奏裡坦然盛開的光景[cite: 1]</p>
+    </footer>
+
+    <script>
+        // 平滑滾動與簡單互動互動效果
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("花蓮富里旅遊網誌載入完成！");
+        });
+    </script>
+</body>
+</html>
